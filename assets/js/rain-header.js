@@ -11,8 +11,7 @@
   const FLOOR_FRIC   = 0.76;   // horizontal damping on floor hit
   const AIR_DRAG     = 0.994;  // per-frame velocity scale in air
   const NODE_R       = 4;
-  const CANVAS_H     = 420;
-  const FLOOR_PAD    = 32;
+  const FLOOR_PAD    = 12;
   const MOUSE_R      = 110;    // repulsion radius (px)
   const MOUSE_K      = 14;     // repulsion strength
   const SETTLE_SPD   = 0.15;   // speed threshold to start settle counter (reduced from 0.28 for faster settling)
@@ -21,8 +20,8 @@
   /* ── Popcorn ─────────────────────────────────────────────────── */
   const HEAT_DURATION = 160;   // frames from wiggle-start to pop
   const MAX_WIGGLE    = 2;     // px displacement at peak heat (reduced from 7 for minimal jitter)
-  const POP_VY_MIN    = 10;    // minimum upward pop speed
-  const POP_VY_RANGE  = 7;     // extra random upward speed
+  const POP_VY_MIN    = 6;     // minimum upward pop speed
+  const POP_VY_RANGE  = 3.5;   // extra random upward speed
   const POP_VX_RANGE  = 3.5;   // horizontal scatter on pop
 
   /* ── Helpers ─────────────────────────────────────────────────── */
@@ -56,7 +55,7 @@
 
     function resize() {
       W = container.clientWidth;
-      H = CANVAS_H;
+      H = canvas.clientHeight;
       canvas.width  = W;
       canvas.height = H;
       floor = H - FLOOR_PAD;
