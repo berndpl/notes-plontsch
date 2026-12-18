@@ -30,7 +30,8 @@
     const styles = getComputedStyle(document.documentElement);
     const accent = styles.getPropertyValue('--theme-accent').trim();
     const isDefault = (window.FamilyPalette?.currentPalette() ?? 'default') === 'default';
-    const complement = `oklch(from ${accent} l c calc(h + 180))`;
+    const lightness = window.FamilyTheme.currentTheme() === 'dark' ? 'max(l, 0.72)' : '0.65';
+    const complement = `oklch(from ${accent} ${lightness} min(c, 0.17) calc(h + 180))`;
     return {
       shades: YEAR_BUCKETS.map((_, i) => isDefault
         ? `color-mix(in srgb, ${accent} ${60 + i * 10}%, transparent)`

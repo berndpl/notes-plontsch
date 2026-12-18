@@ -739,18 +739,6 @@ footer a.generated-footer-link {
   white-space: nowrap;
 }
 
-footer a.generated-footer-link::before {
-  content: "";
-  display: inline-block;
-  width: 0.38em;
-  height: 0.38em;
-  margin-right: 0.35em;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.75;
-  vertical-align: 0.08em;
-}
-
 footer a.generated-footer-link:hover {
   color: var(--theme-generated-hover);
 }
