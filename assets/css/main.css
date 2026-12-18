@@ -735,12 +735,12 @@ footer a:hover,
 }
 
 footer a.generated-footer-link {
-  color: var(--theme-generated);
+  color: var(--theme-text);
   white-space: nowrap;
 }
 
 footer a.generated-footer-link:hover {
-  color: var(--theme-generated-hover);
+  color: var(--theme-hover);
 }
 
 .site-nav a {
