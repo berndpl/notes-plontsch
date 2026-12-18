@@ -1,6 +1,6 @@
 // Rain Header — posts rain down and pile on the floor.
 // Physics: gravity, bounce, node–node collision, mouse/touch repulsion.
-// Colors and palette follow the same CSS tokens as post-graph.js.
+// The rain uses shades of the active accent, except for the newest post.
 
 (function () {
   'use strict';
@@ -24,23 +24,21 @@
   const POP_VY_RANGE  = 3.5;   // extra random upward speed
   const POP_VX_RANGE  = 3.5;   // horizontal scatter on pop
 
-  /* ── Helpers ─────────────────────────────────────────────────── */
-  function css(v, fb) {
-    return getComputedStyle(document.documentElement).getPropertyValue(v).trim() || fb;
-  }
-
-  /* ── Year → palette index ────────────────────────────────────── */
   const YEAR_BUCKETS = ['2017', '2023', '2024', '2025', '2026'];
-  // Riso print palette — bold, saturated, limited colors
-  const FALLBACK_COLS = ['#FF1493', '#FF6B35', '#39FF14', '#00D9FF', '#9D4EDD', '#FFDC00'];
 
   function getColors() {
-    return FALLBACK_COLS.map((_, i) => css('--graph-color-' + i, FALLBACK_COLS[i]));
-  }
-  function yearIndex(date) {
-    const y = date.getFullYear().toString();
-    const i = YEAR_BUCKETS.indexOf(y);
-    return i >= 0 ? i : YEAR_BUCKETS.length - 1;
+    const styles = getComputedStyle(document.documentElement);
+    const accent = styles.getPropertyValue('--theme-accent').trim();
+    const isDefault = (window.FamilyPalette?.currentPalette() ?? 'default') === 'default';
+    const complement = `oklch(from ${accent} l c calc(h + 180))`;
+    return {
+      shades: YEAR_BUCKETS.map((_, i) => isDefault
+        ? `color-mix(in srgb, ${accent} ${60 + i * 10}%, transparent)`
+        : styles.getPropertyValue(`--graph-color-${i}`).trim()),
+      latest: CSS.supports('color', complement)
+        ? complement
+        : styles.getPropertyValue('--theme-text').trim(),
+    };
   }
 
   /* ── Init ────────────────────────────────────────────────────── */
@@ -77,15 +75,12 @@
     let colors = getColors();
     nodes = postEls.map((li, i) => {
       const a   = li.querySelector('a');
-      const t   = li.querySelector('time');
-      const dt  = t ? new Date(t.getAttribute('datetime')) : new Date();
-      const ti  = yearIndex(dt);
-      const col = colors[ti] || FALLBACK_COLS[ti];
+      const year = li.querySelector('time')?.dateTime.slice(0, 4);
+      const bucket = YEAR_BUCKETS.indexOf(year);
       return {
         url:   a ? a.href : '',
         title: a ? a.textContent.trim() : '',
-        paletteIndex: ti,
-        color: col,
+        paletteIndex: bucket < 0 ? YEAR_BUCKETS.length - 1 : bucket,
         x:        NODE_R + Math.random() * (W - NODE_R * 2),
         // stagger: earlier posts fall later (deeper offset above viewport)
         y:        -NODE_R - i * 16 - Math.random() * 180,
@@ -100,12 +95,10 @@
         phase:     Math.random() * Math.PI * 2,
       };
     });
+    const latestNode = nodes[0]; // Jekyll renders site.posts newest first.
 
     function refreshColors() {
       colors = getColors();
-      nodes.forEach((node) => {
-        node.color = colors[node.paletteIndex] || FALLBACK_COLS[node.paletteIndex];
-      });
     }
 
     /* ── Chronological edges ─────────────────────────────────────── */
@@ -260,7 +253,7 @@
 
         ctx.beginPath();
         ctx.arc(n.x + wx, n.y + wy, NODE_R, 0, Math.PI * 2);
-        ctx.fillStyle = n.color;
+        ctx.fillStyle = n === latestNode ? colors.latest : colors.shades[n.paletteIndex];
         ctx.fill();
       });
     }

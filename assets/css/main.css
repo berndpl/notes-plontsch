@@ -55,24 +55,42 @@ main > *:first-child {
 }
 
 
-/* Post graph visualization */
-main:has(> .post-graph-container) {
+/* Notes and About header visuals */
+main:has(> :is(.post-graph-container, .about-key-visual)) {
   margin-top: 0.75rem;
 }
 
-.post-graph-container {
+.post-graph-container,
+.about-key-visual {
   width: 100%;
   margin-bottom: 0.75rem;
+}
+
+#post-graph,
+.about-key-visual > img {
+  width: 100%;
+  height: 264px;
+  display: block;
+}
+
+.post-graph-container {
   touch-action: pan-y;
 }
 
 #post-graph {
-  width: 100%;
-  height: 176px;
-  display: block;
   background: transparent;
   cursor: pointer;
   touch-action: pan-y;
+}
+
+.about-key-visual > img {
+  max-width: 100%;
+  object-fit: cover;
+  margin: 0;
+}
+
+.about-key-visual + h2 {
+  margin-top: 0;
 }
 
 /* Post list styles */
@@ -166,7 +184,6 @@ li h2 a {
 
 .posts li time {
   display: inline;
-  color: #6c7086; /* Catppuccin Mocha overlay0 */
   font-size: 0.9rem;
   line-height: 1.2;
   flex-shrink: 0;
@@ -343,24 +360,6 @@ main img {
     border-radius: 4px;
   }
 
-.about-page .about-key-visual {
-  max-width: 36rem;
-  margin-inline: auto;
-  margin-bottom: 1rem;
-}
-
-.about-key-visual img {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 3 / 1;
-  object-fit: cover;
-  margin: 0;
-}
-
-.about-key-visual + h2 {
-  margin-top: 0;
-}
-
 article .post-teaser-video,
 main .post-teaser-video {
   max-width: 80%;
@@ -427,11 +426,13 @@ main a:hover {
 /* Posts list links should not be underlined */
 .posts li a,
 .posts li h2 a {
+  color: var(--theme-text);
   text-decoration: none;
 }
 
 .posts li a:hover,
 .posts li h2 a:hover {
+  color: var(--theme-hover);
   text-decoration: underline;
 }
 
