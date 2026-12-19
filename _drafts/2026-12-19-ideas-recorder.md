@@ -10,19 +10,17 @@ Everybody can build their own thinking devices now. And you should. Here I am li
 
 ## Hardware
 
-The thing I'll take outside. I can use it without looking at it. That brings me joy holding it. And not nother need another grey chuhnk of alomunimum around.
+The thing I'll take outside. I can use it without looking at it.  Something that brings me joy seeing and holding it.
 
-With just enough disply to allow for a piece of mind. Yet not interesting enough to become a distraction. 
+Just enough disply to allow for a piece of mind. Yet not interesting enough to become a distraction. 
 
-A waveshape eink with, two buttons, a small eink display. 
+- A waveshape eink with, two buttons, a small eink display. 
 
-A 3D printed case inspired by Paul Lagier Pala Not but with a couple of twist: A charm strap hole, Droplet shaped buttons and magnetic USB-C for charging.
+- A 3D printed case inspired by Paul Lagier Pala Not but with a couple of twist: A charm strap hole, Droplet shaped buttons and magnetic USB-C for charging.
 
 ## System
 
-This was fun tinkering with all the possibility. I ended up changing the default device orientaion twice before ending up on this one.
-
-My goals
+Changing the system used to be near imposibly hard to do. Now it's fun to negelct the boundaries of app and OS and shape it around you needs only. A few goals
 - Space. Maximize the vertical space for lines of text being shown, ending up with a vertical navigation
 - Two buttons. Come up with a as simple yet cohesive system for doing everything with just two buttons
 - Record. Make the most important thinlk quick and easy to to. Recording.
