@@ -176,6 +176,12 @@ title: Style Guide
   <p><strong>29px</strong> - List items</p>
 </div>
 
+<h3>Font switch</h3>
+<div style="margin-bottom: 2rem;">
+  <p>The footer <strong>Aa</strong> button cycles through Inconsolata (the default), JetBrains Mono, and Soft Fraunces. Soft Fraunces pairs Fraunces headings with Newsreader for body text, navigation, dates, and footer; IBM Plex Mono is reserved for inline code. These fonts load from Google Fonts only when selected. Share this option with <code>?font=soft-fraunces</code>.</p>
+  <p>Soft Fraunces uses the former Type Lab's smallest heading scale (1.125), with page titles capped at 1.762rem. Secondary text keeps its original capitalization.</p>
+</div>
+
 <h2>Headings</h2>
 
 <h1>Heading 1 (h1)</h1>
@@ -270,8 +276,10 @@ title: Style Guide
 </blockquote>
 
 <h2>Images</h2>
+<p>Set <code>image_fit_text: true</code> in a post's front matter to match both edges of the text column with the static header image, including with Soft Fraunces's narrower text column. This overrides the default centered image layout for that header only.</p>
+<p>Individual post photos are centered, narrower than the post, and shown with captions. A single image can use standard Markdown; add a separate caption paragraph when needed. Each image links directly to its source only when wrapped in an anchor.</p>
 
-<p style="color: #6c7086; font-size: 0.9rem;">Max-width: 80% | Display: block | Margin: 1rem 0 | Border-radius: 4px</p>
+<p style="color: #6c7086; font-size: 0.9rem;">Post images: max-width min(80%, 32rem), centered | Display: block | Margin: 1rem auto | Border-radius: 4px</p>
 <p>The About illustration uses a centered cover crop to fit the shared header dimensions without stretching.</p>
 
 <h2>Cards</h2>

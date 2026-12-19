@@ -353,12 +353,18 @@ main ol li [style*="font-weight: bold"] {
 
 article img,
 main img {
-    max-width: 80%;
+    max-width: min(80%, 32rem);
     height: auto;
     display: block;
-    margin: 1rem 0;  /* Consistent with paragraph spacing */
+    margin: 1rem auto;
     border-radius: 4px;
   }
+
+article > .post-image-fit-text {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+}
 
 article .post-teaser-video,
 main .post-teaser-video {
@@ -389,6 +395,30 @@ main .post-teaser-caption {
   font-size: 0.9rem;
   line-height: 1.45;
   letter-spacing: 0.01em;
+}
+
+.post-photo {
+  width: min(80%, 32rem);
+  margin: 1.5rem auto;
+}
+
+.post-photo > a {
+  display: block;
+}
+
+.post-photo img {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.post-photo-caption {
+  margin-top: .5rem;
+  color: var(--theme-surface1);
+  font-size: .9rem;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  text-align: center;
 }
 
 /* Interactive header canvas */

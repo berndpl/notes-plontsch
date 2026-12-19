@@ -1,0 +1,89 @@
+:root[data-font="soft-fraunces"] {
+  --family-font: "Newsreader", Georgia, serif;
+  --soft-display: "Fraunces", Georgia, serif;
+  --soft-meta: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root[data-font="soft-fraunces"] body {
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-font="soft-fraunces"] :is(main, article),
+:root[data-font="soft-fraunces"] main :is(p, ul, ol, li, .short) {
+  font-size: 1.125rem;
+  line-height: 1.62;
+}
+
+:root[data-font="soft-fraunces"] main :is(p, li, .short) {
+  font-weight: 400;
+}
+
+:root[data-font="soft-fraunces"] main p {
+  margin-bottom: 1em;
+}
+
+:root[data-font="soft-fraunces"] article > :is(p, ul, ol, blockquote, h2, h3, h4, h5, .post-image-fit-text) {
+  max-width: 36rem;
+}
+
+:root[data-font="soft-fraunces"] main :is(h1, h2, h3, h4, h5) {
+  font-family: var(--soft-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+:root[data-font="soft-fraunces"] main h1 {
+  font-size: min(1.762rem, 11vw);
+  margin: 1.25rem 0 1.2em;
+}
+
+:root[data-font="soft-fraunces"] main h2 {
+  font-size: 1.424rem;
+  margin: 1.6em 0 .6em;
+}
+
+:root[data-font="soft-fraunces"] main h3 {
+  font-size: 1.266rem;
+  margin: 1.3em 0 .5em;
+}
+
+:root[data-font="soft-fraunces"] .posts li h2,
+:root[data-font="soft-fraunces"] .posts li h2 a {
+  font-family: var(--soft-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+:root[data-font="soft-fraunces"] .posts li {
+  margin-bottom: .9em;
+}
+
+:root[data-font="soft-fraunces"] :is(time, .posts li time, .posts li.year-separator h3, figcaption, .post-teaser-caption, body > footer, body > footer p, .site-nav a, .badge, .kicker, .date, .tag) {
+  font-family: var(--family-font);
+  font-size: .95rem;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: .005em;
+  text-transform: none;
+  font-variant-numeric: oldstyle-nums;
+}
+
+:root[data-font="soft-fraunces"] .posts li.year-separator h3 {
+  margin-top: 2em;
+}
+
+:root[data-font="soft-fraunces"] main code {
+  font-family: var(--soft-meta);
+  font-size: .88em;
+  letter-spacing: 0;
+  text-transform: none;
+}

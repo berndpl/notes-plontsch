@@ -1,57 +1,44 @@
 ---
 title: "Building an Ideas Recorder"
+image: /assets/images/2026/2026-12-19-ideas-recorder-teaser.jpg
+image_fit_text: true
 ---
 
-Do I need another AI note taker? Another app.Another gadget that attaches to my phone. Absolutely not. 
+Do I need another AI note taker? Absolutely not. 
 
-What I do need are ways that make it easy to leave a phone behind, take a walk and think at my own pace.
+So I built one.
 
-Everybody can build their own thinking devices now. And you should. Here I am lining up mine in a way that feels purposeful and freeing to me.
+All I wanted was a way to leave the phone behind, take a walk and think at my own pace. The recorder fits on my little finger or can dangle on my jacket. It has two buttons and a tiny e-ink screen. Just enough for basic control and boring enough to not become a distraction.
 
-## Hardware
+## Two buttons
 
-The thing I'll take outside. I can use it without looking at it.  Something that brings me joy seeing and holding it.
+Everything has to work with just two buttons. Record first. Hold to talk or double tap to keep recording. Quick enough to do without looking at it. Everything else can take a little longer.
 
-Just enough disply to allow for a piece of mind. Yet not interesting enough to become a distraction. 
+When it's powered off, the e-ink screen shows a visual of the most recent note.
 
-- A waveshape eink with, two buttons, a small eink display. 
+The case is based on Paul Lagier's Pala Note, with a couple of modifications. I added a hole for a charm strap and chunkier droplet shaped buttons. Neither makes it a better recorder. But they make it something I enjoy looking at and holding.
 
-- A 3D printed case inspired by Paul Lagier Pala Not but with a couple of twist: A charm strap hole, Droplet shaped buttons and magnetic USB-C for charging.
+I also had a lot of fun creating the OS layer. I am still exploring different orientations, navigation tweaks and styles. Thinking of software and hardware as one unit of delight, where both can be iterated on rapidly.
 
-## System
+![An exposed e-ink board test-fitted in a white 3D-printed shell, with calipers and loose red and yellow buttons on the workbench.](/assets/images/2026/2026-12-19-ideas-recorder-board.jpg)
 
-Changing the system used to be near imposibly hard to do. Now it's fun to negelct the boundaries of app and OS and shape it around you needs only. A few goals
-- Space. Maximize the vertical space for lines of text being shown, ending up with a vertical navigation
-- Two buttons. Come up with a as simple yet cohesive system for doing everything with just two buttons
-- Record. Make the most important thinlk quick and easy to to. Recording.
-- Sleep. Utilize the eink screen even when powered off for continuity and insight. Showing a visual version of the most recent note.
+<p class="post-photo-caption">First board fit: checking how the e-ink module sits in the printed case.</p>
 
-## Sync
+![Yellow and translucent purple recorder prototypes next to a spare case and several red and yellow button prints.](/assets/images/2026/2026-12-19-ideas-recorder-case-iterations.jpg)
 
-The recorder functions happily in its disconnected state.
+<p class="post-photo-caption">Trying different case colors, shapes, and button designs.</p>
 
-However when it has access
+## Happily disconnected
 
-## Motion
+When outside, the recorder needs nothing. Once it finds Wi-Fi again, the recordings are transcribed. When I open the companion app, they sync, and it helps me find the right step for each note: a brief to implement, a post to write, a meeting to prepare, a task to remember, or simply context for planning my next day. Not every idea needs a purpose right away.
 
-- In your pocket
-- In your hand
-- On your desk
+Everybody can build their own thinking devices now. Do you need one? Absolutely not. So go build one and let's have a chat about it.
 
+![Ramen for scale](/assets/images/2026/2026-12-19-ideas-recorder-scale.jpg)
+<p class="post-photo-caption">Ramen for scale</p>
 
+## Inspiration
 
-
-
-However.
-
-- It's incredibly easy to build one one.
-- The smartphone fatique is real.
-- There is a need for capturing ideas and thinking in your own pace. Uninterrupted.
-- The idea of a ink based recorder just feels exciting and inspiring
-
-## Inspiration 
-
-- Paul Lagier's [Pala Note](https://www.youtube.com/watch?v=3t0k7E7WiOQ) 
-- Waveshare ESP32-S3 [Case on Makerworld](https://makerworld.com/en/models/3505578-waveshare-esp32-s3-epaper-1-54-case-chaya2mqtt#profileId-4005122)
-- Josh Miller sharing [Clackety Clack](https://www.youtube.com/watch?v=aFz7-hwHdJg&t=2s)
-
+- Paul Lagier's [Pala Note](https://www.youtube.com/watch?v=3t0k7E7WiOQ)
+- Waveshare ESP32-S3, [Case on Makerworld](https://makerworld.com/en/models/3505578-waveshare-esp32-s3-epaper-1-54-case-chaya2mqtt#profileId-4005122)
+- Josh Miller talking about [Clackety Clack](https://www.youtube.com/watch?v=aFz7-hwHdJg&t=2s)
