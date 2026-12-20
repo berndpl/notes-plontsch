@@ -23,7 +23,7 @@
   margin-bottom: 1em;
 }
 
-:root[data-font="soft-fraunces"] article > :is(p, ul, ol, blockquote, h2, h3, h4, h5) {
+:root[data-font="soft-fraunces"] article > :is(p, ul, ol, blockquote, h2, h3, h4, h5, .post-image-fit-text) {
   max-width: 36rem;
 }
 
