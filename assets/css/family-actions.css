@@ -33,18 +33,26 @@
 
 .action-link:not(.secondary),
 .lets-talk-button {
+  --action-fill: var(--theme-accent);
   color: var(--theme-button-text);
-  background-color: var(--theme-accent);
-  border: 1px solid var(--theme-accent);
+  background-color: var(--action-fill);
+  border: 1px solid var(--action-fill);
 }
 
 .action-link:not(.secondary):hover,
 .lets-talk-button:hover {
+  --action-fill: var(--theme-action-hover, var(--theme-hover));
   color: var(--theme-button-text);
-  background-color: var(--theme-action-hover, var(--theme-hover));
-  border-color: var(--theme-action-hover, var(--theme-hover));
   text-decoration: none;
   filter: none;
+}
+
+.lets-talk-button,
+.lets-talk-button:hover {
+  --lets-talk-fill: oklch(from var(--action-fill) min(l, 0.48) c h);
+  color: #f7f8fb;
+  background-color: var(--lets-talk-fill);
+  border-color: var(--lets-talk-fill);
 }
 
 .action-link:focus-visible,

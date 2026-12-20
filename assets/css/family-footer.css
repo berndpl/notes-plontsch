@@ -52,13 +52,14 @@
   position: relative;
   width: 1.65rem;
   height: 1.65rem;
+  color: var(--theme-accent);
 }
 
 .accent-toggle::before {
   position: absolute;
-  inset: .3rem;
-  background: var(--theme-accent);
-  border-radius: 50%;
+  inset: .325rem;
+  background-image: radial-gradient(circle, currentColor .16rem, transparent .19rem);
+  background-size: 50% 50%;
   content: "";
 }
 

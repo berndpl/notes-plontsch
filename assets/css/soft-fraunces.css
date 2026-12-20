@@ -4,6 +4,14 @@
   --soft-meta: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+:root[data-font="soft-fraunces"] .lets-talk-button {
+  padding-block: calc(var(--family-action-padding-y) + 2px) calc(var(--family-action-padding-y) - 2px);
+}
+
+:root[data-font="soft-fraunces"] .font-toggle {
+  padding-block: .275rem .125rem;
+}
+
 :root[data-font="soft-fraunces"] body {
   font-feature-settings: "kern", "liga";
   text-rendering: optimizeLegibility;
@@ -67,7 +75,7 @@
   margin-bottom: .9em;
 }
 
-:root[data-font="soft-fraunces"] :is(time, .posts li time, .posts li.year-separator h3, figcaption, .post-teaser-caption, body > footer, body > footer p, .site-nav a, .badge, .kicker, .date, .tag) {
+:root[data-font="soft-fraunces"] :is(time, .posts li time, .posts li.year-separator h3, figcaption, .post-teaser-caption, .post-photo-caption, body > footer, body > footer p, .site-nav a, .badge, .kicker, .date, .tag) {
   font-family: var(--family-font);
   font-size: .95rem;
   font-weight: 400;

@@ -8,6 +8,7 @@ title: Style Guide
 <p>This page showcases all styles, colors, and components used throughout the website.</p>
 
 <h2>Color Palette</h2>
+<p>The footer's 2×2 dot icon opens the palette picker. It shows the active accent color at rest and uses the same hover and keyboard focus color as the other footer controls.</p>
 
 <h3>Theme Modes</h3>
 <p>The footer theme toggle switches between Mocha dark and Frost light. The selected theme is stored locally in the browser; without a stored choice, the site follows the visitor's OS color-scheme preference.</p>
@@ -179,7 +180,7 @@ title: Style Guide
 <h3>Font switch</h3>
 <div style="margin-bottom: 2rem;">
   <p>The footer <strong>Aa</strong> button cycles through Inconsolata (the default), JetBrains Mono, and Soft Fraunces. Soft Fraunces pairs Fraunces headings with Newsreader for body text, navigation, dates, and footer; IBM Plex Mono is reserved for code. These fonts load from Google Fonts only when selected. Share this option with <code>?font=soft-fraunces</code>.</p>
-  <p>Soft Fraunces uses a compact heading scale, with page titles capped at 1.762rem. Secondary text keeps its original capitalization.</p>
+  <p>Soft Fraunces uses a compact heading scale, with page titles capped at 1.762rem. Secondary text keeps its original capitalization. The <strong>Aa</strong> label is optically centered for Newsreader without resizing the button.</p>
 </div>
 
 <h2>Headings</h2>
@@ -223,7 +224,7 @@ title: Style Guide
 <h2>Buttons</h2>
 
 <a href="#" class="lets-talk-button">Let's talk</a>
-<p style="color: #6c7086; font-size: 0.9rem; margin-top: 1rem;">Background: <code>--theme-text</code> | Text: <code>--theme-button-text</code> | Hover: <code>--theme-hover</code> | Padding: 2px 10px | Border-radius: 6px</p>
+<p style="color: #6c7086; font-size: 0.9rem; margin-top: 1rem;">The label stays bright at rest and on hover in both themes. The fill uses the accent color at rest and the action hover color on hover, darkened when needed for contrast. Soft Fraunces adjusts the vertical padding to optically center the label.</p>
 
 <h2>Badges</h2>
 
@@ -278,7 +279,7 @@ title: Style Guide
 <h2>Images</h2>
 
 <p style="color: #6c7086; font-size: 0.9rem;">Max-width: 80% | Display: block | Margin: 1rem 0 | Border-radius: 4px</p>
-<p>Set <code>image_fit_text: true</code> in a post's front matter to align its static header image with the text column. Follow a standalone Markdown image with a paragraph using <code>post-photo-caption</code> to center the image and its caption.</p>
+<p>Set <code>image_fit_text: true</code> in a post's front matter to align its static header image with the text column. Follow a standalone Markdown image with a paragraph using <code>post-photo-caption</code> to center the image and its caption. Photo captions and post dates share a higher-contrast secondary text color and size, with a hint of the link hover color in light mode.</p>
 <p>The About illustration uses a centered cover crop to fit the shared header dimensions without stretching.</p>
 
 <h2>Cards</h2>
@@ -365,7 +366,6 @@ title: Style Guide
   <li><strong>Paragraphs:</strong> margin-bottom: 1rem</li>
   <li><strong>Lists:</strong> margin-bottom: 1rem</li>
   <li><strong>Footer:</strong> margin-top: 2rem, padding-top: 1rem</li>
-  <li><strong>Footer generated links:</strong> inline pastel dot marker, baseline-aligned with surrounding text</li>
   <li><strong>hr:</strong> margin: 2.5rem 0</li>
 </ul>
 
@@ -374,7 +374,7 @@ title: Style Guide
   <li><strong>Body:</strong> padding: 20px</li>
   <li><strong>Cards:</strong> padding: 1.5rem</li>
   <li><strong>Blockquotes:</strong> padding: 1rem 1rem 1rem 1.5rem</li>
-  <li><strong>Let's talk button:</strong> padding: 2px 10px</li>
+  <li><strong>Let's talk button:</strong> padding: 0.25rem 0.75rem, with a vertical adjustment in Soft Fraunces</li>
   <li><strong>Badge:</strong> padding: 0.1em 0.4em</li>
 </ul>
 
