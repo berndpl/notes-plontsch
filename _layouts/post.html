@@ -29,7 +29,7 @@ layout: default
       </div>
       <script src="{{ page.image | relative_url }}"></script>
       {% else %}
-      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+      <img{% if page.image_fit_text %} class="post-image-fit-text"{% endif %} src="{{ page.image | relative_url }}" alt="{{ page.title }}">
       {% endif %}
     {% endif %}
     <h1>{{ page.title }}{% if page.model %} <span class="badge">{{ page.model }}</span>{% endif %}</h1>
