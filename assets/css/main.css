@@ -460,8 +460,8 @@ main a:hover {
 }
 
 .posts li a:hover,
-.posts li h2 a:hover {
-  color: var(--theme-hover);
+.posts li a:focus-visible {
+  color: var(--theme-link);
   text-decoration: underline;
 }
 
@@ -653,7 +653,7 @@ footer a {
 }
 
 footer a:hover {
-  color: var(--theme-hover);
+  color: var(--theme-link-hover);
   text-decoration: underline;
 }
 
@@ -760,16 +760,11 @@ main a:hover,
 .platforms a:hover,
 footer a:hover,
 .site-nav a:hover {
-  color: var(--theme-hover);
+  color: var(--theme-link-hover);
 }
 
 footer a.generated-footer-link {
-  color: var(--theme-generated);
   white-space: nowrap;
-}
-
-footer a.generated-footer-link:hover {
-  color: var(--theme-generated-hover);
 }
 
 .site-nav a {
