@@ -49,8 +49,11 @@
 
 .lets-talk-button,
 .lets-talk-button:hover {
-  --lets-talk-fill: oklch(from var(--action-fill) min(l, 0.48) c h);
-  color: #f7f8fb;
+  --lets-talk-fill: light-dark(
+    oklch(from var(--action-fill) min(l, 0.48) c h),
+    oklch(from var(--action-fill) max(l, 0.68) c h)
+  );
+  color: light-dark(#f7f8fb, var(--theme-button-text));
   background-color: var(--lets-talk-fill);
   border-color: var(--lets-talk-fill);
 }
