@@ -23,6 +23,7 @@
     'pink',
   ]);
   const customPalettesEnabled = root.hasAttribute('data-custom-palettes');
+  const softFrauncesEnabled = root.hasAttribute('data-soft-fraunces');
   const themeQuery = window.matchMedia('(prefers-color-scheme: light)');
 
   function normalizeTheme(theme) {
@@ -32,6 +33,7 @@
 
   function normalizeFont(font) {
     if (font === 'jetbrains' || font === 'jetbrainsmono') return 'jetbrains-mono';
+    if (softFrauncesEnabled && font === 'soft-fraunces') return font;
     return font === 'inconsolata' || font === 'jetbrains-mono' ? font : null;
   }
 
@@ -112,11 +114,20 @@
     window.dispatchEvent(new CustomEvent('notes-theme-change', { detail: { theme: normalized } }));
   }
 
+  let softFrauncesFonts;
+
   function setFont(font, options) {
     const normalized = normalizeFont(font);
     if (!normalized) return;
 
     root.setAttribute('data-font', normalized);
+
+    if (normalized === 'soft-fraunces' && !softFrauncesFonts) {
+      softFrauncesFonts = document.createElement('link');
+      softFrauncesFonts.rel = 'stylesheet';
+      softFrauncesFonts.href = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap';
+      document.head.appendChild(softFrauncesFonts);
+    }
 
     if (options && options.updateUrl) {
       const url = new URL(window.location.href);
@@ -159,7 +170,17 @@
   const parameterTheme = normalizeTheme(parameters.get('theme'));
   const initialTheme = parameterTheme || storedTheme();
   if (initialTheme) setTheme(initialTheme);
-  setFont(normalizeFont(parameters.get('font')) || 'inconsolata');
+  const formerTypeset = parameters.get('type');
+  const wasSoftFraunces = softFrauncesEnabled
+    && (formerTypeset === 'mag-soft-fraunces' || formerTypeset === 'house-soft-fraunces');
+  if (wasSoftFraunces) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('type');
+    window.history.replaceState(null, '', url);
+    setFont('soft-fraunces', { updateUrl: true });
+  } else {
+    setFont(normalizeFont(parameters.get('font')) || 'inconsolata');
+  }
   if (customPalettesEnabled) {
     setPalette(normalizePalette(parameters.get('palette')) || storedPalette() || 'default');
   } else {
