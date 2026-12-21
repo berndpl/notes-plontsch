@@ -39,9 +39,12 @@
   border: 1px solid var(--action-fill);
 }
 
+.action-link:not(.secondary):hover {
+  --action-fill: var(--theme-action-hover, var(--theme-hover));
+}
+
 .action-link:not(.secondary):hover,
 .lets-talk-button:hover {
-  --action-fill: var(--theme-action-hover, var(--theme-hover));
   color: var(--theme-button-text);
   text-decoration: none;
   filter: none;
@@ -56,6 +59,10 @@
   color: light-dark(#f7f8fb, var(--theme-button-text));
   background-color: var(--lets-talk-fill);
   border-color: var(--lets-talk-fill);
+}
+
+.lets-talk-button:hover {
+  --lets-talk-fill: var(--theme-link);
 }
 
 .action-link:focus-visible,

@@ -89,5 +89,8 @@
       </div>
     </footer>
     <script src="{{ '/assets/js/family-footer.js' | relative_url }}"></script>
+    {% if page.permalink == '/about/' or page.path == 'style.html' %}
+      <script src="{{ '/assets/js/about-pen.js' | relative_url }}"></script>
+    {% endif %}
   </body>
 </html>

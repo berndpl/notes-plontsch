@@ -6,12 +6,14 @@ canonical_url: https://plontsch.de/
 ---
 
 <div class="about-key-visual">
-  <img src="{{ '/assets/images/2026/2026-08-05-like-paper.png' | relative_url }}" alt="" width="1200" height="628">
+  {% include about-illustration.svg %}
 </div>
 
 ## Hi. Bernd here.
 
-I am a hands on product designer with engineering background. I create helpful and friendly experiences with the individual in mind, sometimes millions of them.
+I ~~am a hands on product designer with engineering background~~ create what's worth making.
+
+I feel, build, clarify, refine, redefine, reflect and ship product. I design helpful and friendly experiences with the individual in mind, sometimes millions of them.
 
 Currently I work for Microsoft AI, focussing on device experiences and unique form factors. Every thought I share on this page is my own.
 
