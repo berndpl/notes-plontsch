@@ -402,6 +402,8 @@ article > p:has(+ .post-photo-caption) > img {
 }
 
 article .post-photo-caption,
+article .post-teaser-caption,
+main .post-teaser-caption,
 article footer time {
   --post-meta-color: color-mix(in oklab, var(--theme-subtext0) 80%, var(--theme-text));
   color: var(--post-meta-color);
@@ -417,6 +419,71 @@ article .post-photo-caption {
   line-height: 1.45;
   letter-spacing: 0.01em;
   text-align: center;
+}
+
+/* Larger view of captioned pictures (assets/js/lightbox.js) */
+article img.is-zoomable {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--theme-base) 95%, transparent);
+  cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+  background: transparent;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox-scroll {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.lightbox-scroll img {
+  width: min(94vw, 90dvh * var(--ratio), var(--natural-width));
+  max-width: none;
+  height: auto;
+  margin: auto;
+  border-radius: 4px;
+}
+
+/* A phone is barely wider than the text column: fill the height instead and let people look around. */
+@media (max-width: 700px) {
+  .lightbox-scroll img {
+    width: min(max(94vw, 70dvh * var(--ratio)), var(--natural-width));
+  }
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  color: var(--theme-text);
+  background: var(--theme-base);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 article .post-teaser-video,
@@ -443,11 +510,12 @@ main .post-teaser-video {
 
 article .post-teaser-caption,
 main .post-teaser-caption {
-  margin-top: 0.6rem;
-  color: var(--theme-surface1);
+  /* Color comes from the shared rule above, so teaser and photo captions match. */
+  margin-top: 0.5rem;
   font-size: 0.9rem;
   line-height: 1.45;
   letter-spacing: 0.01em;
+  text-align: center;
 }
 
 /* Interactive header canvas */
