@@ -518,6 +518,68 @@ main .post-teaser-caption {
   text-align: center;
 }
 
+/* Spoken draft button next to the title (local --drafts preview only) */
+.draft-audio {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 50%;
+  background: var(--theme-surface0);
+  color: var(--theme-text);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.draft-audio:hover:not(:disabled),
+.draft-audio.is-playing {
+  background: var(--theme-hover);
+  color: var(--theme-base);
+}
+
+.draft-audio::before {
+  content: "";
+  display: block;
+}
+
+.draft-audio.is-ready::before {
+  margin-left: 0.15rem;
+  border-style: solid;
+  border-width: 0.4rem 0 0.4rem 0.65rem;
+  border-color: transparent transparent transparent currentColor;
+}
+
+.draft-audio.is-playing::before {
+  width: 0.55rem;
+  height: 0.7rem;
+  border-inline: 0.18rem solid currentColor;
+}
+
+.draft-audio.is-loading {
+  cursor: progress;
+}
+
+.draft-audio.is-loading::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--theme-overlay0);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: draft-audio-spin 0.8s linear infinite;
+}
+
+@keyframes draft-audio-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draft-audio.is-loading::before { animation-duration: 2.4s; }
+}
+
 /* Interactive header canvas */
 .interactive-header {
     max-width: 80%;

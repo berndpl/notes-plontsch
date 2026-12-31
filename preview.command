@@ -37,6 +37,15 @@ fi
 	open "$URL"
 ) &
 
+# Draft mode: speak each draft with GeneratorKit (Kokoro Adam) in the background.
+for arg in "$@"; do
+	if [ "$arg" = "--drafts" ] || [ "$arg" = "-D" ]; then
+		echo "Draft mode — generating spoken drafts into assets/audio/drafts/"
+		DRAFT_AUDIO_PARENT_PID=$$ bundle exec ruby scripts/draft-audio.rb --watch &
+		break
+	fi
+done
+
 # Use Bundler if available, otherwise fall back to system `jekyll`.
 if command -v bundle >/dev/null 2>&1; then
 	exec bundle exec jekyll serve "$@"

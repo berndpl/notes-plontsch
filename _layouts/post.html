@@ -32,7 +32,45 @@ layout: default
       <img{% if page.image_fit_text %} class="post-image-fit-text"{% endif %} src="{{ page.image | relative_url }}" alt="{{ page.title }}">
       {% endif %}
     {% endif %}
-    <h1>{{ page.title }}{% if page.model %} <span class="badge">{{ page.model }}</span>{% endif %}</h1>
+    {% assign draft_name = nil %}
+    {% if page.path contains '_drafts/' %}{% assign draft_name = page.path | split: '/' | last | replace: '.md', '' %}{% endif %}
+    <h1>{{ page.title }}{% if page.model %} <span class="badge">{{ page.model }}</span>{% endif %}{% if draft_name %} <button type="button" class="draft-audio is-loading" data-src="{{ '/assets/audio/drafts/' | append: draft_name | append: '.wav' | relative_url }}" aria-label="Generating spoken draft" title="Generating spoken draft…" disabled></button>{% endif %}</h1>
+    {% if draft_name %}
+      <script>
+      (() => {
+        const button = document.querySelector('.draft-audio');
+        const audio = new Audio();
+        const set = (state, label) => {
+          button.className = 'draft-audio is-' + state;
+          button.disabled = state === 'loading';
+          button.setAttribute('aria-label', label);
+          button.title = label;
+        };
+        let version = null;
+        // Keep watching: the watcher deletes and regenerates the audio when the draft text changes.
+        const check = async () => {
+          const res = await fetch(button.dataset.src, { method: 'HEAD', cache: 'no-store' }).catch(() => null);
+          if (res && res.ok) {
+            const next = res.headers.get('Last-Modified') || res.headers.get('ETag') || 'ready';
+            if (next !== version && audio.paused) {
+              version = next;
+              audio.src = button.dataset.src + '?v=' + encodeURIComponent(next);
+              set('ready', 'Play spoken draft (Kokoro Adam)');
+            }
+          } else if (audio.paused) {
+            version = null;
+            set('loading', 'Generating spoken draft…');
+          }
+          setTimeout(check, 3000);
+        };
+        button.addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+        audio.addEventListener('play', () => set('playing', 'Pause spoken draft'));
+        audio.addEventListener('pause', () => set('ready', 'Play spoken draft (Kokoro Adam)'));
+        audio.addEventListener('ended', () => set('ready', 'Play spoken draft (Kokoro Adam)'));
+        check();
+      })();
+      </script>
+    {% endif %}
   {{ content }}
   <footer>
     <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
