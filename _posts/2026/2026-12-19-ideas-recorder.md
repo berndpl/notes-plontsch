@@ -8,8 +8,6 @@ Do I need another AI note taker? Absolutely not.
 
 So I built one.
 
-**Update, January 2027:** [Ideas Recorder is now on GitHub](https://github.com/berndpl/Idea-Recorder), with the firmware, the Mac app and the case to build your own.
-
 All I wanted was a way to leave the phone behind, take a walk and think at my own pace. The recorder fits on my little finger or can dangle on my jacket. It has two buttons and a tiny e-ink screen. Just enough for basic control and boring enough to not become a distraction.
 
 ## Two buttons
@@ -38,6 +36,9 @@ Everybody can build their own thinking devices now. Do you need one? Absolutely 
 
 ![Ramen for scale](/assets/images/2026/2026-12-19-ideas-recorder-scale.jpg)
 <p class="post-photo-caption">Ramen for scale</p>
+
+## Project
+- [Ideas Recorder](https://github.com/berndpl/Idea-Recorder) firmware, macOS app and the case to build your own
 
 ## Inspiration
 

@@ -2,7 +2,7 @@
 title: "Expanding the canvas"
 social-teaser: /assets/images/2026/2026-12-31-expanding-the-canvas-recorder.jpg
 teaser_video: /assets/images/2026/2026-12-31-expanding-the-canvas-demo.mp4
-teaser_video_description: "Good old actual video recording of me picking up Recorder"
+teaser_video_description: "Actual video recording of me picking up Recorder"
 ---
 
 The interface you touch, the device you hold, the system it affects. Until now, design in practice meant focusing on one of those at a time.
