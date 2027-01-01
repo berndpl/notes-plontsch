@@ -7,7 +7,7 @@ teaser_video_description: "Actual video recording of me picking up Recorder"
 
 The interface you touch, the device you hold, the system it affects. Until now, design in practice meant focusing on one of those at a time.
 
-Now we can cover them all. And we'll have to. The best systems will cut through all those layers like butter, in a single stroke of intent. Only one year ago, my [Ideas Recorder](https://notes.plontsch.de/2026/12/ideas-recorder/) would have been an app. Maybe a widget. Now it's a firmware, a device and a companion app. A complete little ecosystem.
+Now we can cover them all. And we'll have to. The best systems will cut through all those layers like butter, in a single stroke of intent. Only one year ago, my [Ideas Recorder](https://github.com/berndpl/Idea-Recorder) would have been an app. Maybe a widget. Now it's a firmware, a device and a companion app. A complete little ecosystem.
 
 ## The interface
 
